@@ -20,6 +20,10 @@
             {{ record.number }}
             {{ record.score.name }}
             {{ record.score.composer }}
+            {% if record.youtube_url %}
+                <a href="{{ record.youtube_url }}", target="_blank, rel="noopener noreferrer">動画</a>
+            {% endif %}
+            {{ record.note }}
         </li>
     {% empty %}
         <li>曲のデータがありません</li>     

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}所蔵楽譜目録{% endblock %}
+{% block content %}
+<h1>楽譜一覧</h1>
+<table>
+    <thead>
+        <tr>
+            <th>曲名</th>
+            <th>作曲者</th>
+            <th>パート編成</th>
+            <th>演奏回数</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for score in scores %}
+        <tr>
+            <td>{{ score.name }}</td>
+            <td>{{ score.composer }}</td>
+            <td>
+                {% for part in score.scorepart_set.all %}
+                    {{ part }}
+                {% endfor %}
+            </td>
+            <td>{{ score.concertrecord_set.count }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
