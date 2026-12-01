@@ -4,5 +4,6 @@ from . import views
 app_name = 'scores'
 
 urlpatterns = [
-    path('', views.score_list, name='list')
-]
+    path('', views.score_list, name='list'),
+    path('<int:pk>/', views.score_detail, name='detail'),
+    ]

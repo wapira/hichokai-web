@@ -1,6 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.db.models import Q
 from .models import Score
+from concerts.models import ConcertRecord
 
 # Create your views here.
 def score_list(request):
@@ -25,3 +26,9 @@ def kata_to_hira(text):
         else:
             hira += char
     return hira
+
+
+def score_detail(request, pk):
+    score = get_object_or_404(Score, pk=pk)
+    concert_records = ConcertRecord.objects.filter(score=score).order_by("-concert__year", "-concert__date")
+    return render(request, "scores/score_detail.html", {"score": score, "concert_records": concert_records})

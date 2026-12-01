@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}
+    {{ score.name }}
+{% endblock %}
+
+{% block content %}
+<h1>{{ score.name }}</h1>
+    <p>{{ score.name_kana }}</p>
+    <dl>
+        <dt>作曲者</dt>
+        <dd>{{ score.composer }}</dd>
+        <dt>パート編成</dt>
+        <dd>
+            {% for part in score.scorepart_set.all %}
+                {{ part }}
+            {% endfor %}
+        </dd>
+    </dl>
+
+<h2>演奏歴</h2>
+    <ul>
+        {% for record in concert_records %}
+        <li>
+            <a href="{% url 'concerts:detail' pk=record.concert.pk %}">{{ record.concert.name }}</a>
+            {% if record.concert.date %}
+                {{ record.concert.date|date:"Y年n月j日" }}
+            {% else %}
+                {{ record.concert.year }}
+            {% endif %}
+        </li>
+        {% empty %}
+            <li>演奏歴がありません</li>
+        {% endfor %}
+    </ul>
+
+{% endblock %}

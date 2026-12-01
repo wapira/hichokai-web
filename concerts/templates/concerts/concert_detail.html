@@ -18,10 +18,10 @@
     {% for record in records %}
         <li>
             {{ record.number }}
-            {{ record.score.name }}
+            <a href="{% url 'scores:detail' pk=record.score.pk %}">{{ record.score.name }}</a>
             {{ record.score.composer }}
             {% if record.youtube_url %}
-                <a href="{{ record.youtube_url }}", target="_blank, rel="noopener noreferrer">動画</a>
+                <a href="{{ record.youtube_url }}" target="_blank" rel="noopener noreferrer">動画</a>
             {% endif %}
             {{ record.note }}
         </li>

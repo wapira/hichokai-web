@@ -18,7 +18,7 @@
     <tbody>
         {% for score in scores %}
         <tr>
-            <td>{{ score.name }}</td>
+            <td><a href="{% url 'scores:detail' pk=score.pk %}">{{ score.name }}</a></td>
             <td>{{ score.composer }}</td>
             <td>
                 {% for part in score.scorepart_set.all %}
