@@ -2,6 +2,10 @@
 {% block title %}所蔵楽譜目録{% endblock %}
 {% block content %}
 <h1>楽譜一覧</h1>
+<form method ="get">
+    <input name = "q" type = "text" value = "{{ q }}" placeholder = "曲名・作曲者で検索">
+    <button type = "submit">検索</button>
+</form>
 <table>
     <thead>
         <tr>
@@ -23,6 +27,10 @@
             </td>
             <td>{{ score.concertrecord_set.count }}</td>
         </tr>
+        {% empty %}
+            <tr>
+                <td colspan="4">該当する楽譜が見つかりませんでした。</td>
+            </tr>
         {% endfor %}
     </tbody>
 </table>
