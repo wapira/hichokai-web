@@ -8,5 +8,6 @@ class ConcertRecordInline(admin.TabularInline):
     
 class ConcertAdmin(admin.ModelAdmin):
     inlines = [ConcertRecordInline]
+    search_fields = ("title", "date")
     
 admin.site.register(Concert, ConcertAdmin)
