@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}飛鳥会について{% endblock %}
+
+{% block content %}
+    <h1>飛鳥会について</h1>
+    {% for section in about_sections %}
+        <h2>{{ section.title }}</h2>
+        {{ section.content|linebreaks }}
+    {% endfor %}
+{% endblock %}
