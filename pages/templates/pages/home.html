@@ -12,5 +12,31 @@
     {% else %}
         <p>次の公演は準備中</p>
     {% endif %}
+
+    {% if schedules %}
+        <h2>今後の予定</h2>
+        <ul>
+            {% for schedule in schedules %}
+                <li>{{ schedule.date|date:"Y年n月j日(D)" }}: 
+                    {% if schedule.concert %}
+                        <a href="{% url 'concerts:detail' pk=schedule.concert.pk %}">{{ schedule.name }}</a>
+                    {% else %}
+                        {{ schedule.name }}
+                    {% endif %}
+                    {% if schedule.start_time %}
+                        開始時間: {{ schedule.start_time }}
+                    {% endif %}
+                    {% if schedule.end_time %}
+                        終了時間: {{ schedule.end_time }}
+                    {% endif %}
+                    {% if schedule.place %}
+                        場所: {{ schedule.place }}
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>今後の予定はありません。</p>
+    {% endif %}
     
 {% endblock %}
