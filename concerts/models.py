@@ -2,6 +2,16 @@ from django.db import models
 from scores.models import Score
 
 class Concert(models.Model):
+    
+    class EventTypes(models.TextChoices):
+        REGULAR_CONCERT = "定期演奏会", "定期演奏会"
+        MINI_CONCERT = "ミニコンサート", "ミニコンサート"
+        WELCOME = "新歓", "新歓"
+        NEW_YEAR = "新年演奏会", "新年演奏会"
+        REQUEST_EVENT = "依頼演奏", "依頼演奏"
+        OTHER = "その他", "その他"
+                
+    category = models.CharField("種類", choices=EventTypes, max_length=20, default=EventTypes.REGULAR_CONCERT)
     name = models.CharField("演奏会名", max_length=50, unique=True)
     date = models.DateField("日付", null=True, blank=True)
     year = models.PositiveIntegerField("年")
