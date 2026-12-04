@@ -2,6 +2,13 @@
 {% block title %}演奏会一覧{% endblock %}
 {% block content %}
 <h1>演奏会一覧</h1>
+<p>
+    <a href="{% url 'concerts:list' %}">デフォルト</a>
+    <a href="{% url 'concerts:list' %}?category=all">全て</a>
+    {% for value, display in categories %}
+        <a href="{% url 'concerts:list' %}?category={{ value|urlencode }}">{{ display }}</a>
+    {% endfor %}
+</p>
 <ul>
 {% for concert in concerts %}
     <li>
@@ -16,6 +23,7 @@
         {% if concert.place %}
             {{ concert.place }}
         {% endif %}
+        {{ concert.get_category_display }}
     </li>
 
 {% endfor %}

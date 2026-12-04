@@ -3,9 +3,13 @@ from .models import Concert, ConcertRecord
 
 # Create your views here.
 def concert_list(request):
+    category = request.GET.get("category", "")
     concerts = Concert.objects.order_by("-year", "-date")
-    
-    return render(request, "concerts/concert_list.html", {"concerts": concerts})
+    if not category:
+        concerts = concerts.filter(category__in=[Concert.EventTypes.REGULAR_CONCERT, Concert.EventTypes.MINI_CONCERT, Concert.EventTypes.NEW_YEAR])
+    elif category in Concert.EventTypes.values:
+        concerts = concerts.filter(category=category)
+    return render(request, "concerts/concert_list.html", {"concerts": concerts, "category": category, "categories": Concert.EventTypes.choices})
 
 
 def concert_detail(request, pk):

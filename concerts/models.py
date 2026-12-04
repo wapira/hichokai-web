@@ -24,7 +24,6 @@ class Concert(models.Model):
         verbose_name = "演奏会"
         verbose_name_plural = "演奏会"
     
-    
 class ConcertRecord(models.Model):
     concert = models.ForeignKey(Concert, on_delete=models.CASCADE, verbose_name="演奏会")
     score = models.ForeignKey(Score, on_delete=models.PROTECT, verbose_name="楽譜")
@@ -39,4 +38,3 @@ class ConcertRecord(models.Model):
         verbose_name = "演奏記録"
         verbose_name_plural = "演奏記録"
         ordering = ["number"]
-    
