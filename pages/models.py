@@ -38,3 +38,15 @@ class Schedule(models.Model):
     def __str__(self):
         return f"{self.date} {self.name}"
         
+class FAQ(models.Model):
+    question = models.CharField("質問", max_length=200)
+    answer = models.TextField("回答")
+    position = models.PositiveIntegerField("表示順")
+    
+    class Meta:
+        verbose_name = "よくある質問"
+        verbose_name_plural = "よくある質問"
+        ordering = ["position"]
+        
+    def __str__(self):
+        return self.question

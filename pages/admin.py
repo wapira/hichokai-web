@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import AboutSection, Schedule
+from .models import AboutSection, Schedule, FAQ
 # Register your models here.
 
 admin.site.register(AboutSection)
@@ -11,3 +11,4 @@ class ScheduleAdmin(admin.ModelAdmin):
     autocomplete_fields = ["concert"]
     
 admin.site.register(Schedule, ScheduleAdmin)
+admin.site.register(FAQ)
