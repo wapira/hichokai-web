@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>
-        {% block title %}飛鳥会{% endblock %}
+        {% block title %}飛鳥会{% endblock %}奈良女子大学 箏曲部飛鳥会
     </title>
 </head>
 <body>
@@ -14,7 +14,7 @@
                 <li><a href="{% url 'pages:home' %}">トップ</a></li>
                 <li><a href="{% url 'pages:about' %}">飛鳥会とは</a></li>
                 <li><a href="{% url 'concerts:list' %}">演奏会一覧</a></li>
-                <li>新歓・FAQ</li>
+                <li><a href="{% url 'pages:welcome' %}">新歓・FAQ</a></li>
                 <li><a href="{% url 'scores:list' %}">所蔵楽譜一覧</a></li>
                 <li>お問い合わせ</li>
             </ul>

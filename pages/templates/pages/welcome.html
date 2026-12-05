@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}新歓・よくある質問{% endblock %}
+
+{% block content %}
+<h1>新歓・よくある質問</h1>
+<h2>体験会の日程</h2>
+<ul>
+    {% for schedule in schedules %}
+        <li>
+            {{ schedule.date|date:"Y年n月j日(D)" }}: 
+            {{ schedule.name }}
+            {% if schedule.start_time %}
+                開始時間: {{ schedule.start_time }}
+            {% endif %}
+            {% if schedule.end_time %}
+                終了時間: {{ schedule.end_time }}
+            {% endif %}
+            {% if schedule.place %}
+                場所: {{ schedule.place }}
+            {% endif %}
+        </li>
+            {% empty %}
+                <li>日程は決まり次第お知らせします。</li>
+            {% endfor %}
+        </ul>
+
+<h2>よくある質問</h2>
+<ul>
+    {% for faq in faqs %}
+        <li>
+            <strong>{{ faq.question }}</strong>
+            {{ faq.answer|linebreaks }}
+        </li>
+    {% endfor %}
+</ul>
+
+
+{% endblock %}

@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from concerts.models import Concert
 from django.utils import timezone
-from .models import AboutSection, Schedule
+from .models import FAQ, AboutSection, Schedule
 
 # Create your views here.
 def home(request):  
@@ -12,3 +12,8 @@ def home(request):
 def about(request):
     sections = AboutSection.objects.all()
     return render(request, "pages/about.html", {"about_sections": sections})
+
+def welcome(request):
+    schedules = Schedule.objects.filter(category=Schedule.Category.WELCOME, date__gte=timezone.localdate())
+    faqs = FAQ.objects.all()
+    return render(request, "pages/welcome.html", {"schedules": schedules, "faqs": faqs})
