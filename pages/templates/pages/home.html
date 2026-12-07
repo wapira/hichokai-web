@@ -39,7 +39,12 @@
         <p>今後の予定はありません。</p>
     {% endif %}
     
-    <h2>{{ year }}年{{ month }}月の予定</h2>
+    <h2 id="calendar">{{ year }}年{{ month }}月の予定</h2>
+    <p>
+        <a href="{% url 'pages:home' %}?year={{ prev_year }}&month={{ prev_month }}#calendar">前月</a>
+        <a href="{% url 'pages:home' %}#calendar">今月</a>
+        <a href="{% url 'pages:home' %}?year={{ next_year }}&month={{ next_month }}#calendar">次月</a>
+    </p>
     <table>
         <tr>
             <th>日</th>
@@ -56,15 +61,15 @@
                     <td>
                         {% if day.month == month %}
                             {{ day.day }}
+                            {% for event in day_events %}
+                                <br>
+                                {% if event.concert %}
+                                    <a href="{% url 'concerts:detail' pk=event.concert.pk %}">{{ event.name }}</a>
+                                {% else %}
+                                    {{ event.name }}
+                                {% endif %}
+                            {% endfor %}
                         {% endif %}
-                        {% for event in day_events %}
-                            <br>
-                            {% if event.concert %}
-                                <a href="{% url 'concerts:detail' pk=event.concert.pk %}">{{ event.name }}</a>
-                            {% else %}
-                                {{ event.name }}
-                            {% endif %}
-                        {% endfor %}
                     </td>
                 {% endfor %}
             </tr>
