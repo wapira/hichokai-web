@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}お問い合わせありがとうございました{% endblock %}
+
+{% block content %}
+    <p>お問い合わせが送信されました。</p>
+    <p>内容を確認のうえ、ご入力いただいたメールアドレスにご連絡します。</p>
+    <p><a href="{% url 'pages:home' %}">トップページに戻る</a></p>
+{% endblock %}

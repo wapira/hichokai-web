@@ -1,8 +1,10 @@
-from django.shortcuts import render
+from django.core.mail import EmailMessage, send_mail
+from django.shortcuts import redirect, render
 from concerts.models import Concert
 from django.utils import timezone
 from .models import FAQ, AboutSection, Schedule
 import calendar
+from .forms import ContactForm, ContactCategory
 
 # Create your views here.
 def home(request):  
@@ -74,3 +76,36 @@ def make_calendar(year, month):
         calendar_data.append(week_data)
             
     return calendar_data
+
+def contact(request):
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            name = form.cleaned_data['name']
+            email = form.cleaned_data['email']
+            message = form.cleaned_data['message']
+            category = form.cleaned_data['category']
+            category_label = ContactCategory(category).label
+            lines = [
+                f"名前: {name}",
+                f"メールアドレス: {email}",
+                f"お問い合わせの種類: {category_label}",
+                ""f"メッセージ: {message}",
+            ]
+            body = "\n".join(lines)
+            EmailMessage(
+                subject=f'【{category_label}】お問い合わせ: {name}',
+                body=body,
+                from_email='hichokai@example.com',
+                reply_to=[email],
+                to=['hichokai@example.com']
+            ).send()
+            return redirect('pages:contact_thanks')
+    else:
+        form = ContactForm()
+        
+    return render(request, "pages/contact.html", {"form": form})
+
+
+def contact_thanks(request):
+    return render(request, "pages/contact_thanks.html")
