@@ -1,3 +1,8 @@
+:root{
+    --hichokai-red: #7A1F2B;
+    --hichokai-paper: #FAF7F2;
+}
+
 .calendar {
     table-layout: fixed;
 }
@@ -12,3 +17,18 @@
     white-space: normal;
 }
 
+.hero {
+    background-color: var(--hichokai-red);
+    color: var(--hichokai-paper);
+    padding: 50px;
+}
+
+.footer {
+    background-color: var(--hichokai-red);
+    color: var(--hichokai-paper);
+    padding: 20px;
+}
+
+body {
+    background-color: var(--hichokai-paper);
+}

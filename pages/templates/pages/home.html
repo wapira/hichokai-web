@@ -1,12 +1,17 @@
 {% extends "base.html" %}
 
 {% block title %}トップ{% endblock %}
+{% block hero %}
+    <div class="hero">
+        <div class="container">
+            <h1>飛鳥会HPへようこそ！</h1>
+            <p>奈良女子大学箏曲部飛鳥会です。演奏会やミニコンサートに向けて日々お箏を練習しています！</p>
+            <p>🌸新入部員募集中🌸1回生も2回生も大歓迎です！</p>
+        </div>
+    </div>
+{% endblock %}
 
 {% block content %}
-    <h1>飛鳥会HPへようこそ！</h1>
-    <p>奈良女子大学箏曲部飛鳥会です。演奏会やミニコンサートに向けて日々お箏を練習しています！</p>
-    <p>🌸新入部員募集中🌸1回生も2回生も大歓迎です！</p>
-
     {% if next_concert %}
         {{ next_concert.name}}
     {% else %}
@@ -41,19 +46,19 @@
     
     <h2 id="calendar">{{ year }}年{{ month }}月の予定</h2>
     <p>
-        <a href="{% url 'pages:home' %}?year={{ prev_year }}&month={{ prev_month }}#calendar" class="btn-icon"><</a>
-        <a href="{% url 'pages:home' %}#calendar" class="btn-icon">今月</a>
-        <a href="{% url 'pages:home' %}?year={{ next_year }}&month={{ next_month }}#calendar" class="btn-icon">></a>
+        <a href="{% url 'pages:home' %}?year={{ prev_year }}&month={{ prev_month }}#calendar" class="btn-icon btn-outline theme-primary">←</a>
+        <a href="{% url 'pages:home' %}#calendar" class="btn-outline theme-primary">今月</a>
+        <a href="{% url 'pages:home' %}?year={{ next_year }}&month={{ next_month }}#calendar" class="btn-icon btn-outline theme-primary">→</a>
     </p>
     <table class="table table-bordered calendar">
         <tr>
-            <th class="sunday">日</th>
+            <th>日</th>
             <th>月</th>
             <th>火</th>
             <th>水</th>
             <th>木</th>
             <th>金</th>
-            <th class="saturday">土</th>
+            <th>土</th>
         </tr>
         {% for week in calendar %}
             <tr>

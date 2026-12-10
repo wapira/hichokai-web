@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-bs-theme="light">
 
 <head>
     <meta charset="UTF-8">
@@ -49,12 +49,15 @@
             </div>
         </nav>
     </header>
+    {% block hero %}
+    {% endblock %}
     <main class="container">
         {% block content %}
         <p>This is template test</p>
         {% endblock %}
     </main>
-    <footer>
+    <footer class="footer">
+        <div class="container">
         他SNSはこちら↓
         <ul>
             <li><a href="https://www.instagram.com/hichokai_koto/" target="_blank"
@@ -62,6 +65,7 @@
             <li><a href="https://x.com/hichokai" target="_blank" rel="noopener noreferrer">X(旧Twitter)</a></li>
         </ul>
         ©奈良女子大学 箏曲部飛鳥会 2026
+        </div>
     </footer>
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
