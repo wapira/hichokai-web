@@ -1,5 +1,14 @@
-/*
-h1{
-    color: brown;
+.calendar {
+    table-layout: fixed;
 }
-*/
+
+
+.calendar td{
+    height: 100px;
+    vertical-align: top;
+}
+
+.calendar .badge {
+    white-space: normal;
+}
+
