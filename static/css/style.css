@@ -5,6 +5,7 @@
     --bs-primary-fg: #7A1F2B;
     --bs-primary-border: #7A1F2B;
     --bs-primary-base: #7A1F2B;
+    --bs-primary-bg-subtle: #F3E3E2;
 }
 
 .calendar {
@@ -44,6 +45,13 @@
 
 body {
     background-color: var(--hichokai-paper);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
 }
 
 h1, h2, h3, .navbar-brand{
@@ -91,4 +99,12 @@ h1, h2, h3, .navbar-brand{
     --bs-btn-hover-color: var(--hichokai-red);
     --bs-btn-hover-border-color: var(--hichokai-paper);
     --bs-btn-hover-bg: var(--hichokai-paper);
+}
+
+.accordion {
+    --bs-accordion-border-color: var(--hichokai-red);
+}
+
+.table {
+    --bs-table-border-color: var(--hichokai-red);
 }

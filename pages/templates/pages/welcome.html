@@ -25,14 +25,19 @@
         </ul>
 
 <h2>よくある質問</h2>
-<ul>
+<div class="accordion theme-primary">
     {% for faq in faqs %}
-        <li>
-            <strong>{{ faq.question }}</strong>
-            {{ faq.answer|linebreaks }}
-        </li>
+        <details class="accordion-item" name="faq">
+            <summary class="accordion-header">
+                {{ faq.question }}
+                <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+            </summary>
+            <div class="accordion-body">
+                {{ faq.answer|linebreaks }}
+            </div>
+        </details>
     {% endfor %}
-</ul>
+</div>
 
 
 {% endblock %}
