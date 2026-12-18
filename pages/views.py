@@ -1,6 +1,5 @@
 from django.core.mail import EmailMessage, send_mail
 from django.shortcuts import redirect, render
-from concerts.models import Concert
 from django.utils import timezone
 from .models import FAQ, AboutSection, Schedule
 import calendar
@@ -30,11 +29,9 @@ def home(request):
     else:
         next_month = month + 1
         next_year = year
-    next_concert = Concert.objects.filter(date__gte=today).order_by("date").first()
-    schedules = Schedule.objects.filter(date__gte=today)[:5]
+    next_schedule = Schedule.objects.filter(date__gte=today, concert__isnull=False).order_by("date").first()
     calendar_weeks = make_calendar(year, month)
-    return render(request, "pages/home.html", {"next_concert": next_concert, 
-                                               "schedules": schedules, 
+    return render(request, "pages/home.html", {"next_schedule": next_schedule, 
                                                "calendar": calendar_weeks, 
                                                "prev_year": prev_year, 
                                                "prev_month": prev_month,

@@ -73,11 +73,6 @@ h1, h2, h3, .navbar-brand{
     animation: fadeOut 1.3s ease-in-out 1.6s forwards;
 }
 
-@keyframes curtainUp {
-    from { transform: translateY(0); }
-    to { transform: translateY(-100%); }
-}
-
 .curtain-title {
     font-family: "Zen Antique", serif;
     font-size: 2rem;
@@ -85,4 +80,15 @@ h1, h2, h3, .navbar-brand{
     animation: fadeIn 1s ease-in-out;
     letter-spacing: 0.3em;
     writing-mode: vertical-rl;
+}
+
+.hero-button {
+    --bs-btn-border-color: var(--hichokai-paper);
+    --bs-btn-color: var(--hichokai-paper);
+}
+
+.hero-button:hover {
+    --bs-btn-hover-color: var(--hichokai-red);
+    --bs-btn-hover-border-color: var(--hichokai-paper);
+    --bs-btn-hover-bg: var(--hichokai-paper);
 }
