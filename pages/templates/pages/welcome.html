@@ -3,26 +3,33 @@
 
 {% block content %}
 <h1>新歓・よくある質問</h1>
-<h2 class="section-title">体験会の日程</h2>
-<ul>
+<h2 class="section-title">体験会・茶話会の日程</h2>
+{% if schedules %}
+    <p>日程は以下の通りです。参加希望の方は、<a href="{% url 'pages:contact' %}">お問い合わせフォーム</a> または、他SNSからご連絡ください。飛び入り参加も大歓迎です！</p>
+{% else %}
+    <p>体験会の日程は決まり次第お知らせします。</p>
+{% endif %}
+<div class="event-card mb-4">
     {% for schedule in schedules %}
-        <li>
-            {{ schedule.date|date:"Y年n月j日(D)" }}: 
-            {{ schedule.name }}
-            {% if schedule.start_time %}
-                開始時間: {{ schedule.start_time }}
-            {% endif %}
-            {% if schedule.end_time %}
-                終了時間: {{ schedule.end_time }}
-            {% endif %}
-            {% if schedule.place %}
-                場所: {{ schedule.place }}
-            {% endif %}
-        </li>
-            {% empty %}
-                <li>日程は決まり次第お知らせします。</li>
-            {% endfor %}
-        </ul>
+        <div class="card theme-primary mb-3">
+            <div class="card-body">
+                <h3>{{ schedule.date|date:"Y年n月j日(D)" }}</h3> 
+                {{ schedule.name }}
+                <p>
+                    {% if schedule.start_time %}
+                        {{ schedule.start_time }} ~
+                    {% endif %}
+                    {% if schedule.end_time %}
+                        {{ schedule.end_time }}
+                    {% endif %}
+                </p>
+                {% if schedule.place %}
+                    <p>場所: {{ schedule.place }}</p>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+</div>
 
 <h2 class="section-title">よくある質問</h2>
 <div class="accordion theme-primary">

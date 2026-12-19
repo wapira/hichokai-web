@@ -140,3 +140,9 @@ h1, h2, h3, h4 {
     margin: 0 auto;
     max-width: 40em;
 }
+
+.event-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1rem;
+}
