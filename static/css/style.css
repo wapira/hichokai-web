@@ -6,6 +6,7 @@
     --bs-primary-border: #7A1F2B;
     --bs-primary-base: #7A1F2B;
     --bs-primary-bg-subtle: #F3E3E2;
+    --bs-primary-focus-ring: color-mix(in srgb, var(--hichokai-red) 30%, transparent);
 }
 
 .calendar {
@@ -28,6 +29,11 @@
     padding: 50px;
 }
 
+.site-nav {
+    --bs-navbar-bg: var(--hichokai-paper);
+    --bs-navbar-active-color: var(--hichokai-red);
+    border-bottom: 2px solid var(--hichokai-red);
+}
 .footer {
     background-color: var(--hichokai-red);
     color: var(--hichokai-paper);
@@ -48,6 +54,9 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    font-family: Zen Old Mincho, serif;
+    font-weight: 500;
+    font-size: 1.1rem;
 }
 
 main {
@@ -145,4 +154,39 @@ h1, h2, h3, h4 {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
     gap: 1rem;
+}
+
+html {
+    overscroll-behavior-y: none;
+}
+
+.concert-filter {
+    max-width: 16rem;
+}
+
+.form-control {
+    --bs-control-border-color: var(--hichokai-red);
+}
+
+@media (max-width: 767px) {
+    .calender td {
+        height: 80px;
+        font-size: 0.75rem;
+    }
+    .calender .badge {
+        font-size: 0.6rem;
+    }
+    .calender {
+        --bs-table-cell-padding-x: 0.25rem;
+        --bs-table-cell-padding-y: 0.25rem;
+    }
+    h1 {
+        font-size: 1.5rem;
+    }
+    h2 {
+        font-size: 1.25rem;
+    }
+    h3 {
+        font-size: 1.1rem;
+    }
 }

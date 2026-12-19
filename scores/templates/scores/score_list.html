@@ -14,8 +14,8 @@
             <tr>
                 <th>曲名</th>
                 <th>作曲者</th>
-                <th>パート編成</th>
-                <th>演奏回数</th>
+                <th class="d-none md:d-table-cell">パート編成</th>
+                <th class="d-none md:d-table-cell">演奏回数</th>
             </tr>
         </thead>
         <tbody>
@@ -23,12 +23,12 @@
             <tr>
                 <td><a href="{% url 'scores:detail' pk=score.pk %}">{{ score.name }}</a></td>
                 <td>{{ score.composer }}</td>
-                <td>
+                <td class="d-none md:d-table-cell">
                     {% for part in score.scorepart_set.all %}
                         {{ part }}
                     {% endfor %}
                 </td>
-                <td>{{ score.concertrecord_set.count }}</td>
+                <td class="d-none md:d-table-cell">{{ score.concertrecord_set.count }}</td>
             </tr>
             {% empty %}
                 <tr>
