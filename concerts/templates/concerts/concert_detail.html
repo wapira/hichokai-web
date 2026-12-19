@@ -2,31 +2,50 @@
 {% block title %}{{ concert.name }}{% endblock %}
 {% block content %}
 <h1>{{ concert.name }}</h1>
-<p>
+<p class="fg-3">
         {% if concert.date %}
-            {{ concert.date|date:"Y年n月j日" }}
+            {{ concert.date|date:"Y年n月j日(D)" }}
         {% else %}
-            {{ concert.year }}
+            {{ concert.year }}年
         {% endif %}
-
         {% if concert.place %}
             {{ concert.place }}
         {% endif %}
+<p>
+        {% if concert.note %}
+            {{ concert.note }}
+        {% endif %}
 </p>
 <h2>曲目</h2>
-<ul>
-    {% for record in records %}
-        <li>
-            {{ record.number }}
-            <a href="{% url 'scores:detail' pk=record.score.pk %}">{{ record.score.name }}</a>
-            {{ record.score.composer }}
-            {% if record.youtube_url %}
-                <a href="{{ record.youtube_url }}" target="_blank" rel="noopener noreferrer">動画</a>
-            {% endif %}
-            {{ record.note }}
-        </li>
-    {% empty %}
-        <li>曲のデータがありません</li>     
-    {% endfor %}
-</ul>    
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>曲順</th>
+                <th>曲名</th>
+                <th>作曲者</th>
+                <th>動画</th>
+                <th>備考</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td>{{ record.number }}</td>
+                <td><a href="{% url 'scores:detail' pk=record.score.pk %}">{{ record.score.name }}</a></td>
+                <td>{{ record.score.composer }}</td>
+                <td>{% if record.youtube_url %}
+                        <a href="{{ record.youtube_url }}" target="_blank" rel="noopener noreferrer">動画</a>
+                    {% endif %}
+                </td>
+                <td>{{ record.note }}</td>
+            </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5">曲のデータがありません。</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
 {% endblock %}

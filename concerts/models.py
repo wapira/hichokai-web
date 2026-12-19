@@ -16,6 +16,7 @@ class Concert(models.Model):
     date = models.DateField("日付", null=True, blank=True)
     year = models.PositiveIntegerField("年")
     place = models.CharField("場所", max_length=50, blank=True)
+    note = models.CharField("備考", max_length=100, blank=True)
     
     def __str__(self):
         return f"{self.name}/{self.year}"
