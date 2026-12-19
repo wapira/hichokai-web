@@ -3,7 +3,7 @@
 
 {% block content %}
 <h1>新歓・よくある質問</h1>
-<h2>体験会の日程</h2>
+<h2 class="section-title">体験会の日程</h2>
 <ul>
     {% for schedule in schedules %}
         <li>
@@ -24,7 +24,7 @@
             {% endfor %}
         </ul>
 
-<h2>よくある質問</h2>
+<h2 class="section-title">よくある質問</h2>
 <div class="accordion theme-primary">
     {% for faq in faqs %}
         <details class="accordion-item" name="faq">

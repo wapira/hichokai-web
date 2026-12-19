@@ -3,9 +3,15 @@
 {% block title %}飛鳥会について{% endblock %}
 
 {% block content %}
-    <h1>飛鳥会について</h1>
-    {% for section in about_sections %}
-        <h2>{{ section.title }}</h2>
-        {{ section.content|linebreaks }}
-    {% endfor %}
+    <h1 class="mb-4">飛鳥会について</h1>
+    <div class="about">
+        {% for section in about_sections %}
+            <section class="mb-7">
+                <h2 class="section-title">{{ section.title }}</h2>
+                {{ section.content|linebreaks }}
+            </section>
+        {% empty %}
+                <p>サイト準備中。</p>
+        {% endfor %}
+    </div>
 {% endblock %}

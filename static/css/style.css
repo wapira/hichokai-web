@@ -119,3 +119,18 @@ h1, h2, h3, h4, .navbar-brand{
     max-width: 640px;
     margin: 0 auto;
 }
+
+.about {
+    max-width: 40em;
+    line-height: 1.8;
+}
+
+.section-title {
+    border-left: 4px solid var(--hichokai-red);
+    padding-left: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+h1, h2, h3, h4 {
+    margin-bottom: 1rem;
+}
