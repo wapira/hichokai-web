@@ -32,7 +32,6 @@
             <tr>
                 <th>日付</th>
                 <th>演奏会</th>
-                <th>動画</th>
             </tr>
         </thead>
         <tbody>
@@ -46,11 +45,6 @@
                     {% endif %}
                 </td>
                 <td><a href="{% url 'concerts:detail' record.concert.pk %}">{{ record.concert.name }}</a></td>
-                <td>
-                    {% if record.concert.video_url %}
-                        <a href="{{ record.concert.video_url }}" target="_blank" rel="noopener noreferrer">動画</a>
-                    {% endif %}
-                </td>
             </tr>
             {% empty %}
                 <tr>
@@ -60,4 +54,14 @@
         </tbody>
     </table>
 </div>
+
+<h2>演奏動画</h2>
+{% for record in concert_records %}
+    {% if record.youtube_embed_url %}
+        <h3 class="text-center">{{ record.concert.name }}</h3>
+        <div class="youtube-embed">
+            <iframe src="{{ record.youtube_embed_url }}" title="{{ record.concert.name }}の演奏動画" allowfullscreen loading="lazy" class="ratio ratio-16x9 w-100"></iframe>
+        </div>
+    {% endif %}
+{% endfor %}
 {% endblock %}

@@ -1,3 +1,5 @@
+from urllib.parse import parse_qs, urlparse
+
 from django.db import models
 from scores.models import Score
 
@@ -34,6 +36,22 @@ class ConcertRecord(models.Model):
     
     def __str__(self):
         return f"{self.concert}/{self.score}"
+    
+    def youtube_embed_url(self):
+        if not self.youtube_url:
+            return ""
+        parsed = urlparse(self.youtube_url)
+        
+        if parsed.netloc == "youtu.be":
+            video_id = parsed.path[1:]  # Remove leading '/'
+        elif "youtube.com" in parsed.netloc:
+            video_id = parse_qs(parsed.query).get("v", [None])[0]
+        elif video_id == None:
+            return "" 
+        else:
+            return ""
+            
+        return  f"https://www.youtube.com/embed/{video_id}"
         
     class Meta:
         verbose_name = "演奏記録"
