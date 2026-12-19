@@ -17,6 +17,7 @@ class Score(models.Model):
     composer = models.CharField("作曲者", max_length=50)
     note = models.TextField("備考", blank=True)
     instrumentation = models.ManyToManyField(Instrument, through="ScorePart", verbose_name="編成")
+    is_archived = models.BooleanField("所蔵あり", default=True)
     
     def __str__(self):
         return self.name

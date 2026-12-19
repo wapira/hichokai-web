@@ -8,6 +8,8 @@ class ScorePartInline(admin.TabularInline):
 class ScoreAdmin(admin.ModelAdmin):
     inlines = [ScorePartInline]
     search_fields = ["name", "name_kana", "composer"]
+    list_display = ["name", "composer", "is_archived"]
+    list_filter = ["name", "composer", "is_archived"]
 
 admin.site.register(Instrument)
 admin.site.register(Score, ScoreAdmin)

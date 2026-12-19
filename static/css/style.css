@@ -108,3 +108,9 @@ h1, h2, h3, .navbar-brand{
 .table {
     --bs-table-border-color: var(--hichokai-red);
 }
+
+.class-info {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem;
+}

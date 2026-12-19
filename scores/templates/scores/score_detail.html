@@ -5,8 +5,8 @@
 
 {% block content %}
 <h1>{{ score.name }}</h1>
-    <p>{{ score.name_kana }}</p>
-    <dl>
+    <p class="fg-3">{{ score.name_kana }}</p>
+    <dl class="class-info">
         <dt>作曲者</dt>
         <dd>{{ score.composer }}</dd>
         <dt>パート編成</dt>
@@ -15,22 +15,49 @@
                 {{ part }}
             {% endfor %}
         </dd>
+        <dt>所蔵</dt>
+        <dd>
+            {% if score.is_archived %}
+                あり
+            {% else %}
+                なし
+            {% endif %}
+        </dd>
     </dl>
 
 <h2>演奏歴</h2>
-    <ul>
-        {% for record in concert_records %}
-        <li>
-            <a href="{% url 'concerts:detail' pk=record.concert.pk %}">{{ record.concert.name }}</a>
-            {% if record.concert.date %}
-                {{ record.concert.date|date:"Y年n月j日" }}
-            {% else %}
-                {{ record.concert.year }}
-            {% endif %}
-        </li>
-        {% empty %}
-            <li>演奏歴がありません</li>
-        {% endfor %}
-    </ul>
-
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>日付</th>
+                <th>演奏会</th>
+                <th>動画</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in concert_records %}
+            <tr>
+                <td>
+                    {% if record.concert.date %}
+                        {{ record.concert.date|date:"Y年n月j日" }}
+                    {% else %}
+                        {{ record.concert.year }}
+                    {% endif %}
+                </td>
+                <td><a href="{% url 'concerts:detail' record.concert.pk %}">{{ record.concert.name }}</a></td>
+                <td>
+                    {% if record.concert.video_url %}
+                        <a href="{{ record.concert.video_url }}" target="_blank" rel="noopener noreferrer">動画</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3">該当する演奏会が見つかりませんでした。</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
 {% endblock %}
