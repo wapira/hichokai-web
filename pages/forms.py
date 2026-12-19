@@ -11,3 +11,8 @@ class ContactForm(forms.Form):
     email = forms.EmailField(label='メールアドレス')
     category = forms.ChoiceField(choices=ContactCategory.choices, label='お問い合わせの種類')
     message = forms.CharField(widget=forms.Textarea, max_length=2000, label='お問い合わせ内容')
+    
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs.update({'class': 'form-control'})

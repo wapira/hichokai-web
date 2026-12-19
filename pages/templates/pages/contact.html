@@ -3,11 +3,22 @@
 {% block title %}お問い合わせ{% endblock %}
 
 {% block content %}
-
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">送信</button>
-</form>
+<div class="contact-form">
+    <h1>お問い合わせ</h1>
+    <p>お問い合わせは以下のフォームからお願いいたします。</p>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="mb-4">
+                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="fg-danger">{{ field.errors }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn-solid theme-primary">送信</button>
+    </form>
+</div>
 
 {% endblock %} 

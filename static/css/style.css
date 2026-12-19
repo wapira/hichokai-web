@@ -134,3 +134,9 @@ h1, h2, h3, h4, .navbar-brand{
 h1, h2, h3, h4 {
     margin-bottom: 1rem;
 }
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    max-width: 40em;
+}
