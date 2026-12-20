@@ -3,6 +3,13 @@
 {% block title %}トップ{% endblock %}
 {% block hero %}
 <div class="curtain"><span class="curtain-title">飛鳥会</span></div>
+<script>
+    if (sessionStorage.getItem("名前"))
+        document.querySelector(".curtain").remove();
+    else {
+        sessionStorage.setItem("名前", "1");
+    }
+</script>
 <div class="hero">
     <div class="container">
         <h1>飛鳥会HPへようこそ！</h1>
@@ -15,7 +22,7 @@
 
 {% block content %}
 {% if next_schedule %}
-    <div class="card next-concert">
+    <div class="card next-concert reveal">
         <div class="card-header"><h2>次の公演</h2></div>
         <div class="card-body">
             <h3 class="card-title">{{ next_schedule.name }}</h3>

@@ -55,13 +55,15 @@
     </table>
 </div>
 
-<h2 class="section-title">演奏動画</h2>
-{% for record in concert_records %}
+<h2 class="section-title reveal">演奏動画</h2>
+{% for record in video_records %}
     {% if record.youtube_embed_url %}
-        <h3 class="text-center">{{ record.concert.name }}</h3>
-        <div class="youtube-embed">
+        <h3 class="text-center reveal">{{ record.concert.name }}</h3>
+        <div class="youtube-embed reveal">
             <iframe src="{{ record.youtube_embed_url }}" title="{{ record.concert.name }}の演奏動画" allowfullscreen loading="lazy" class="ratio ratio-16x9 w-100"></iframe>
         </div>
     {% endif %}
+    {% empty %}
+        <p class="text-center reveal">演奏動画はありません。</p>
 {% endfor %}
 {% endblock %}

@@ -145,7 +145,6 @@ h1, h2, h3, h4 {
 }
 
 .contact-form {
-    max-width: 600px;
     margin: 0 auto;
     max-width: 40em;
 }
@@ -168,15 +167,36 @@ html {
     --bs-control-border-color: var(--hichokai-red);
 }
 
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+
+
+
+
+
+
+
+
+
+
 @media (max-width: 767px) {
-    .calender td {
+    .calendar td {
         height: 80px;
         font-size: 0.75rem;
     }
-    .calender .badge {
+    .calendar .badge {
         font-size: 0.6rem;
     }
-    .calender {
+    .calendar {
         --bs-table-cell-padding-x: 0.25rem;
         --bs-table-cell-padding-y: 0.25rem;
     }
@@ -188,5 +208,16 @@ html {
     }
     h3 {
         font-size: 1.1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .curtain {
+        display: none;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
     }
 }

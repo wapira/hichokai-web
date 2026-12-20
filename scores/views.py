@@ -30,4 +30,5 @@ def kata_to_hira(text):
 def score_detail(request, pk):
     score = get_object_or_404(Score, pk=pk)
     concert_records = ConcertRecord.objects.filter(score=score).order_by("-concert__year", "-concert__date")
-    return render(request, "scores/score_detail.html", {"score": score, "concert_records": concert_records})
+    video_records = [r for r in concert_records if r.youtube_embed_url()]
+    return render(request, "scores/score_detail.html", {"score": score, "concert_records": concert_records, "video_records": video_records})
