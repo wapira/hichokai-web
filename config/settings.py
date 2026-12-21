@@ -135,10 +135,27 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
+if os.environ.get('EMAIL_HOST_PASSWORD'):
+    MAILERS = {
+    'default': {
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        'OPTIONS': {
+            'host': 'smtp.gmail.com',
+            'port': 587,
+            'use_tls': True,
+            'username': 'hichokai@gmail.com',
+            'password': os.environ.get('EMAIL_HOST_PASSWORD'),
+            'timeout': 5,
+        },
+    },
+}
+else:
+    MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
 
+DEFAULT_FROM_EMAIL = 'hichokai@gmail.com'
+CONTACT_EMAIL = 'hichokai@gmail.com'
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"

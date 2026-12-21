@@ -1,6 +1,8 @@
 from django.core.mail import EmailMessage, send_mail
 from django.shortcuts import redirect, render
 from django.utils import timezone
+
+from config import settings
 from .models import FAQ, AboutSection, Schedule
 import calendar
 from .forms import ContactForm, ContactCategory
@@ -93,9 +95,8 @@ def contact(request):
             EmailMessage(
                 subject=f'【{category_label}】お問い合わせ: {name}',
                 body=body,
-                from_email='hichokai@example.com',
                 reply_to=[email],
-                to=['hichokai@example.com']
+                to=[settings.CONTACT_EMAIL],
             ).send()
             return redirect('pages:contact_thanks')
     else:
