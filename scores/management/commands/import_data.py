@@ -27,7 +27,7 @@ class Command(BaseCommand):
                             for part in parts:
                                 name = part[:-1]
                                 count = int(part[-1])
-                                instrument = Instrument.objects.get(name=name)
+                                instrument, created_instrument = Instrument.objects.get_or_create(name=name)
                                 score_part, created = ScorePart.objects.get_or_create(score=score, 
                                                                                      instrument=instrument,
                                                                                       defaults={ 
