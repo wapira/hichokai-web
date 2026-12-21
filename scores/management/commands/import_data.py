@@ -2,11 +2,13 @@ import csv
 from scores.models import Instrument, Score, ScorePart
 from concerts.models import Concert, ConcertRecord
 from django.core.management.base import BaseCommand
+from django.db import transaction
 from datetime import datetime
 
 class Command(BaseCommand):
     help = "演奏データをCSVで取り込む"
 
+    @transaction.atomic
     def handle(self, *args, **options):
         self.import_scores()
         self.import_concerts()
@@ -14,25 +16,28 @@ class Command(BaseCommand):
         
     def import_scores(self):
         with open("data/scores.csv", encoding="utf-8", newline="") as f:
-                    reader = csv.DictReader(f)
-                    for row in reader:
-                        score, created = Score.objects.get_or_create(name=row["曲名"], 
-                                                                     defaults={
-                                                                     "name_kana":row["ふりがな"], 
-                                                                     "composer":row["作曲者"], 
-                                                                     "note":row.get("備考") or ""
-                                                                     },)
-                        if row["編成"]:
-                            parts = row["編成"].split(";")
-                            for part in parts:
-                                name = part[:-1]
-                                count = int(part[-1])
-                                instrument, created_instrument = Instrument.objects.get_or_create(name=name)
-                                score_part, created = ScorePart.objects.get_or_create(score=score, 
-                                                                                     instrument=instrument,
-                                                                                      defaults={ 
-                                                                                      "count":count},)   
-    
+            reader = csv.DictReader(f)
+            for row in reader:
+                # 既存の曲も CSV の内容で上書きする
+                score, created = Score.objects.update_or_create(
+                    name=row["曲名"],
+                    defaults={
+                        "name_kana": row["ふりがな"],
+                        "composer": row["作曲者"],
+                        "note": row.get("備考") or "",
+                        # 「所蔵」列が「なし」の曲だけ所蔵なしにする（列が無い・空欄なら所蔵あり）
+                        "is_archived": row.get("所蔵") != "なし",
+                    },
+                )
+                # 編成は一度消してから CSV のとおりに入れ直す（CSV から消したパートが残らないように）
+                ScorePart.objects.filter(score=score).delete()
+                if row["編成"]:
+                    for part in row["編成"].split(";"):
+                        name = part[:-1]
+                        count = int(part[-1])
+                        instrument, _ = Instrument.objects.get_or_create(name=name)
+                        ScorePart.objects.create(score=score, instrument=instrument, count=count)
+
     def import_concerts(self):
         with open("data/concerts.csv", encoding="utf-8", newline="") as f:
             reader = csv.DictReader(f)
